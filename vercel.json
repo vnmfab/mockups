@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd true_nest && npm install && npm run build",
+  "outputDirectory": "true_nest/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
