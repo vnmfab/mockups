@@ -76,6 +76,16 @@ export function Footer() {
         <p className="footer__line">{copy.footerLine}</p>
         <p className="footer__meta">{copy.footerMeta}</p>
       </div>
+      <div className="footer__bottom">
+        <div className="container footer__bottom-inner">
+          <p className="footer__legal">
+            {copy.footerLegal} · <a className="footer__link" href="#privacy">{copy.footerPrivacy}</a>
+          </p>
+          <p className="footer__assistant">
+            {copy.footerDisclaimer}
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }
