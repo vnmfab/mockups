@@ -57,7 +57,7 @@ export const residence = {
 export const copy = {
   eyebrowIndia: 'Verification-first home discovery · Q1 2027',
   eyebrowNri: 'Built by NRIs, for NRIs · Q1 2027',
-  heroTitle: 'truenest is an elite, curated proptech platform for buying, selling & renting.',
+  heroTitle: 'TrueNest is an elite, curated proptech platform for buying, selling & renting.',
   heroSub: 'Zero brokerage from buyers or builders, ever. Buyers use truenest 100% free; builders and listers pay a simple flat subscription to list verified homes. AI-enabled smart matching shows you only the homes that fit.',
   footerLine: 'Only clear-title homes. Every document checked before we list.',
   footerMeta: 'New construction & pre-owned · Phase 1: Bengaluru, Hyderabad & Vizag (Q1 2027) · ₹0 buyer fee, always',
