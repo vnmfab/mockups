@@ -76,10 +76,29 @@ a:hover { color: var(--navy); }
 .header { background: var(--navy); border-bottom: 1px solid var(--navy-line); }
 .header--in-band { background: transparent; }
 .header__inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.wordmark { font-family: var(--font-display); font-size: 26px; color: var(--ivory); text-decoration: none; letter-spacing: -0.3px; }
-.wordmark:hover { color: var(--ivory); }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ivory);
+  text-decoration: none;
+  letter-spacing: -0.4px;
+}
+.wordmark:hover { color: var(--ivory); opacity: .9; }
 .header__nav { display: flex; align-items: center; gap: 28px; }
-.header__link { color: var(--soft-on-navy); font-size: 14px; text-decoration: none; }
+.header__link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  color: var(--soft-on-navy);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s ease;
+}
 .header__link:hover { color: #fff; }
 .header__cta {
   min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center;
@@ -88,7 +107,11 @@ a:hover { color: var(--navy); }
 }
 .header__cta:hover { color: var(--navy); background: var(--gold); }
 .header__status { font-size: 12px; font-weight: 600; letter-spacing: 1px; color: var(--gold-on-navy); }
-@media (min-width: 1024px) { .header__inner { height: 76px; } .wordmark { font-size: 28px; } }
+@media (min-width: 1024px) {
+  .header__inner { height: 76px; }
+  .wordmark { font-size: 38px; letter-spacing: -0.5px; }
+  .header__nav { gap: 32px; }
+}
 
 /* ---------- Hero ---------- */
 .hero { background: var(--navy); color: var(--ivory); }
@@ -102,7 +125,7 @@ a:hover { color: var(--navy); }
 .cities__chip { padding: 6px 12px; border: 1px solid var(--navy-chip); border-radius: 16px; font-size: 12px; color: var(--ivory); }
 .count-line { font-size: 12px; color: var(--muted-on-navy); text-align: center; margin: 0; }
 
-.hero__grid { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; padding-top: 56px; padding-bottom: 72px; }
+.hero__grid { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; padding-top: 32px; padding-bottom: 44px; }
 .hero__left { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .hero__right { flex: 1 1 400px; max-width: 460px; min-width: 0; scroll-margin-top: 24px; }
 @media (min-width: 1024px) {
@@ -170,7 +193,7 @@ a:hover { color: var(--navy); }
 @media (min-width: 1024px) { .listing__photo { height: 240px; } }
 
 /* ---------- Desktop band (calculator + listing) ---------- */
-.band { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; padding-top: 80px; padding-bottom: 80px; }
+.band { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; padding-top: 44px; padding-bottom: 64px; }
 .band > * { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .band .section { padding: 0; border: none; }
 
@@ -231,7 +254,20 @@ a:hover { color: var(--navy); }
 .footer__inner { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 10px 48px; align-items: center; justify-content: space-between; }
 .footer__line { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.3; color: var(--ivory); }
 .footer__meta { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted-on-navy); }
-@media (min-width: 1024px) { .footer__inner { padding-top: 40px; padding-bottom: 40px; } .footer__line { font-size: 26px; } .footer__meta { font-size: 13px; } }
+.footer__bottom { border-top: 1px solid var(--navy-line); }
+.footer__bottom-inner { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: flex-start; justify-content: space-between; padding-top: 14px; padding-bottom: 16px; }
+.footer__legal { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted-on-navy); }
+.footer__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer__link:hover { color: var(--ivory); }
+.footer__assistant { margin: 0; font-size: 11px; line-height: 1.45; color: var(--muted-on-navy); opacity: .82; max-width: 370px; }
+@media (min-width: 1024px) {
+  .footer__inner { padding-top: 40px; padding-bottom: 40px; }
+  .footer__line { font-size: 26px; }
+  .footer__meta { font-size: 13px; }
+  .footer__bottom-inner { padding-top: 14px; padding-bottom: 16px; }
+  .footer__legal { font-size: 11px; }
+  .footer__assistant { font-size: 11px; }
+}
 
 .page { min-height: 100vh; display: flex; flex-direction: column; }
 
@@ -279,7 +315,7 @@ a:hover { color: var(--navy); }
 .whatif__note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted-on-navy); }
 
 @media (min-width: 1024px) {
-  .whatif__grid { flex-direction: row; align-items: center; gap: 56px; padding-top: 80px; padding-bottom: 88px; }
+  .whatif__grid { flex-direction: row; align-items: center; gap: 56px; padding-top: 44px; padding-bottom: 44px; }
   .whatif-film { flex: 1.15 1 0; }
   .whatif__copy { flex: 1 1 0; gap: 22px; }
   .whatif__title { font-size: 48px; line-height: 1.08; letter-spacing: -1px; }
@@ -309,7 +345,6 @@ a:hover { color: var(--navy); }
 .switcher__item[aria-current='page'] { background: var(--gold); color: var(--navy); }
 @media (max-width: 480px) { .switcher__long { display: none; } .switcher__item { min-width: 36px; justify-content: center; } .switcher__label { display: none; } .switcher__item { padding: 0 11px; font-size: 12px; } }
 @media (max-width: 1023px) { .whatif-film__todo { top: 46px; left: 12px; right: auto; } }
-.page:has(.switcher) { padding-bottom: 64px; }
 
 /* ---------- "What if": try-your-price (replaces the separate calculator on mockups) ---------- */
 .whatif__try { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--navy-line); border-radius: var(--radius-md); background: rgba(255, 255, 255, .03); }
@@ -386,8 +421,6 @@ a:hover { color: var(--navy); }
 .joinbar .btn { box-shadow: 0 8px 24px rgba(14, 26, 48, .25); }
 /* Lift the review switcher above the sticky bar on phones. */
 @media (max-width: 1023px) {
-  .page--sheet { padding-bottom: 84px; }
-  .page--sheet:has(.switcher) { padding-bottom: 140px; }
   .page--sheet .switcher { bottom: 84px; }
 }
 /* Collapsible promises (mobile, review mockups) */

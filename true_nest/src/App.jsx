@@ -104,7 +104,7 @@ export default function App() {
           <VerifiedListing num={mockup ? '01' : '02'} priceLakhs={mockup ? pickedLakhs : null} />
         </main>
         <Footer />
-        <MockupSwitcher current={mockup} />
+        {/* <MockupSwitcher current={mockup} /> */}
       </div>
     );
   }
@@ -118,7 +118,7 @@ export default function App() {
             onEdit={() => { setEditing(true); setSheetOpen(true); }} />
         </main>
         <Footer />
-        <MockupSwitcher current={mockup} />
+        {/* <MockupSwitcher current={mockup} /> */}
       </div>
     );
   }
@@ -152,7 +152,7 @@ export default function App() {
         </button>
       </div>
       <JoinSheet open={sheetOpen} onClose={closeSheet}>{form}</JoinSheet>
-      <MockupSwitcher current={mockup} />
+      {/* <MockupSwitcher current={mockup} /> */}
     </div>
   );
 }
