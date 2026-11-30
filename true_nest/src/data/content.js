@@ -62,7 +62,6 @@ export const copy = {
   footerLine: 'Only clear-title homes. Every document checked before we list.',
   footerMeta: 'New construction & pre-owned · Phase 1: Bengaluru, Hyderabad & Vizag (Q1 2027) · ₹0 buyer fee, always',
   footerLegal: '© 2026 TrueNest AI Technologies Private Limited. All rights reserved.',
-  footerPrivacy: 'Privacy choices',
   footerDisclaimer: "TrueNest's assistant answers only from the verified record, and says where each answer comes from.",
   nextSteps: "you'll get one update as soon as we launch in Q1 2027. No calls, no spam.",
   /** Review mockups: "What happens next" as steps on the Nest Pass. */

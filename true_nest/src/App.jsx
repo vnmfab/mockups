@@ -3,7 +3,7 @@ import { config } from './config.js';
 import { copy } from './data/content.js';
 import { submitWaitlist, fetchWaitlistCount } from './api/waitlist.js';
 import { useAttribution, useMediaQuery, useStoredState, useVisitorType } from './hooks/hooks.js';
-import { Header, HeroFilm, Cities, CountLine, Footer } from './components/Layout.jsx';
+import { Header, HeroFilm, Cities, CountLine, Footer, ScrollTop } from './components/Layout.jsx';
 import { Pillars, PillarTiles, SavingsCalculator, VerifiedListing } from './components/Sections.jsx';
 import { WaitlistForm, NestPass, JoinSheet, shareHref } from './components/Waitlist.jsx';
 import { ArrowIcon } from './components/icons.jsx';
@@ -105,6 +105,7 @@ export default function App() {
         </main>
         <Footer />
         {/* <MockupSwitcher current={mockup} /> */}
+        <ScrollTop />
       </div>
     );
   }
@@ -119,6 +120,7 @@ export default function App() {
         </main>
         <Footer />
         {/* <MockupSwitcher current={mockup} /> */}
+        <ScrollTop />
       </div>
     );
   }
@@ -153,6 +155,7 @@ export default function App() {
       </div>
       <JoinSheet open={sheetOpen} onClose={closeSheet}>{form}</JoinSheet>
       {/* <MockupSwitcher current={mockup} /> */}
+      <ScrollTop />
     </div>
   );
 }

@@ -180,7 +180,8 @@ export function WhatIf({ id, reserved, onPickPrice, onJoin, shareHref }) {
   };
 
   return (
-    <section className="whatif" id="what-if" aria-labelledby="whatif-title" ref={ref}>
+    <section className="whatif" id="savings" aria-labelledby="whatif-title" ref={ref}>
+      <span id="what-if" className="visually-hidden" />
       <div className="container whatif__grid">
         <WhatIfFilm id={id} />
         <div className="whatif__copy">
