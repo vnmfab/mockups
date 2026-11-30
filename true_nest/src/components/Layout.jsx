@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { config } from '../config.js';
 import { copy } from '../data/content.js';
 import { useLightMedia } from '../hooks/hooks.js';
+import { UpArrowIcon } from './icons.jsx';
 
 export function Header({ desktop, reserved, onJoin, onHome, onPass }) {
   const click = (fn) => (fn ? (e) => { e.preventDefault(); fn(); } : undefined);
@@ -79,7 +80,7 @@ export function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
           <p className="footer__legal">
-            {copy.footerLegal} · <a className="footer__link" href="#privacy">{copy.footerPrivacy}</a>
+            {copy.footerLegal}
           </p>
           <p className="footer__assistant">
             {copy.footerDisclaimer}
@@ -87,5 +88,34 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export function ScrollTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 350);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <button
+      type="button"
+      className={`scroll-top${visible ? ' scroll-top--visible' : ''}`}
+      onClick={scrollToTop}
+      aria-label="Scroll to top"
+      tabIndex={visible ? 0 : -1}
+    >
+      <UpArrowIcon />
+    </button>
   );
 }
